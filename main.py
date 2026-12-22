@@ -23,6 +23,25 @@ def load_data():
   return empty_data()
 
 
+def save_data(data):
+  try:
+    dir_path = os.path.dirname(DATA_FILE)
+    os.makedirs(dir_path, exist_ok=True)
+
+    with open(TEMP_FILE, "w", encoding='utf-8') as file:
+      json.dump(data, file, indent=2)
+
+    os.replace(TEMP_FILE, DATA_FILE)
+
+    return True
+  except (OSError, TypeError):
+    if os.path.exists(TEMP_FILE):
+      os.remove(TEMP_FILE)
+    
+    return False
+
+
+
 ## display the menu options of the applicatin to the user
 def display_menu():
   ## format for title string
@@ -146,6 +165,7 @@ MENU_FEATURES = {
 ## constant file path
 DATA_FILE = 'data/neo_data.json'
 BACKUP_FILE = 'data/neo_data.corrupt.json'
+TEMP_FILE = 'data/neo_data.json.tmp'
 
 
 ## calls the functions of the application
