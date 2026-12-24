@@ -1,4 +1,4 @@
-import json, os
+import json, os, uuid, datetime
 
 ## handles loading data from a .json file
 def load_data():
@@ -23,7 +23,10 @@ def load_data():
   return empty_data()
 
 
+## writes data to the json file safely: it writes to a temp file first, then swaps
+## it into place, so a failed save never damages the existing file
 def save_data(data):
+  ## catches disk/permission errors and data that json cannot store
   try:
     dir_path = os.path.dirname(DATA_FILE)
     os.makedirs(dir_path, exist_ok=True)
@@ -39,7 +42,6 @@ def save_data(data):
       os.remove(TEMP_FILE)
     
     return False
-
 
 
 ## display the menu options of the applicatin to the user
@@ -152,6 +154,22 @@ def empty_data():
     return {'note_sets': [], 'flashcards': [], 'attempts': []}
 
 
+## builds one note set record and adds it to the note_sets list in data.
+def create_note_set(data, title, subject, content):
+  note_set = {
+    'id': f'{uuid.uuid4()}',
+    'title': title,
+    'subject': subject,
+    'content': content,
+    'created': datetime.datetime.now().isoformat()
+  }
+
+  data['note_sets'].append(note_set)
+
+  ## returns the new record
+  return note_set
+
+
 ## menu features
 MENU_FEATURES = {
   '1': ('Import notes', import_notes),
@@ -169,9 +187,10 @@ DATA_FILE = 'data/neo_data.json'
 BACKUP_FILE = 'data/neo_data.corrupt.json'
 TEMP_FILE = 'data/neo_data.json.tmp'
 
-
-## calls the functions of the application
+## loads saved data from disk once at startup and keeps it in memory.
+## every menu feature receives this same data, so changes can be saved with save_data(data)
 data = load_data()
 
+## calls the functions of the application
 display_menu()
 menu_selection(data)
