@@ -57,21 +57,23 @@ def display_menu():
 
 
 ## lets the user choose from the menu options and checks if it exists
-def menu_selection():
+def menu_selection(data):
   while True:
     ## gets the choice input from the user
     selection = input('\nEnter a number to choose an option: ').strip()
 
     ## checks if the users input exists
     if selection in MENU_FEATURES:
-      MENU_FEATURES[selection][1]()
+      MENU_FEATURES[selection][1](data)
       break
     else:
       print('\nEnter a number BETWEEN 1 AND 7.')
 
+  return data
+
 
 ## lets the user import notes
-def import_notes():
+def import_notes(data):
   ## formats and displays title of the feature
   print('=' * 50)
   print('IMPORT NOTES'.center(50, ' '))
@@ -116,32 +118,32 @@ def import_notes():
 
 
 ## shows the user the available note sets
-def available_notes():
+def available_notes(data):
   print('AVAILABLE NOTES')
 
 
 ## lets the user generate study material
-def study_materials():
+def study_materials(data):
   print('STUDY MATERIALS')
 
 
 ## lets the user review summaries and flashcards
-def summary_flashcards():
+def summary_flashcards(data):
   print('SUMMARY FLASHCARDS')
 
 
 ## let the user practice flash cards
-def practice_flashcards():
+def practice_flashcards(data):
   print('PRACTICE FLASHCARDS')
 
 
 ## lets the user track study progress
-def study_progress():
+def study_progress(data):
   print('STUDY PROGRESS')
 
 
 ## lets the user exit the program
-def exit_program():
+def exit_program(data):
   print('EXIT PROGRAM')
 
 
@@ -169,5 +171,7 @@ TEMP_FILE = 'data/neo_data.json.tmp'
 
 
 ## calls the functions of the application
+data = load_data()
+
 display_menu()
-menu_selection()
+menu_selection(data)
