@@ -118,6 +118,42 @@ def import_notes(data):
       except UnicodeDecodeError:
         print('File is not readable, use a PLAIN .txt FILE.')
 
+  ## a title is a required from the user
+  ## asks the user for a title until one is entered
+  while True:
+    get_title = input('Enter a title for this note: ').strip()
+    get_title_exit = get_title.lower()
+
+    if get_title_exit == "exit":
+      print('Import Cancelled.')
+      return
+    
+    if get_title == '':
+      print('Please enter a Title.')
+      continue
+    else:
+      print('Title Set.')
+      break
+  
+  ## gets a subject from the user while giving the user an option to skip
+  get_subject = input('(press "Enter" to skip next step) \nEnter a subject: ').strip()
+
+  if get_subject == '':
+    print('No Subject Set.')
+  else:
+    print('Subject Set.')
+
+  ## saving the current note set
+  note_set = create_note_set(data, get_title, get_subject, read_notes)
+  saved = save_data(data)
+
+  ## lets the user know if their note has been saved
+  if saved:
+    print('Note Saved Successfully')
+  else:
+    print('Saving Failed.')
+    data['note_sets'].remove(note_set)
+
 
 ## shows the user the available note sets
 def available_notes(data):
