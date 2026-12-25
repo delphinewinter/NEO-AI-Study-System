@@ -1,0 +1,29 @@
+Part B: the menu loop and a working Exit
+
+Problem: after each action NEO should return to the menu, and it should only stop when the user picks Exit.
+
+Decisions I'm making for you:
+
+How NEO knows to quit: exit_program prints a goodbye and returns True. Every other feature returns nothing. menu_selection returns whatever the chosen feature returned. The loop stops when that value is True.
+Where the code lives: the startup lines at the bottom move into a function called main().
+
+Steps:
+
+In menu_selection, return the feature's result. Right now the feature is called and its answer is thrown away, and return data at the end isn't needed, so replace it.
+Make exit_program print a goodbye message and return True.
+Write main(): it loads the data once, then repeats display_menu() and menu_selection(data) in a while True loop, and breaks when menu_selection gives back True.
+Replace the bare lines at the bottom with a call to main() inside the standard guard: look up if __name__ == '__main__':. The guard means importing your file for tests later won't start the menu.
+
+One thing to watch: your data = load_data() line currently sits at module level. Once main() exists, it belongs inside main(). The comment above it can move with it.
+
+Tests:
+
+Pick option 2 and see the list. The menu comes back afterwards.
+Import a note. The menu comes back, and option 2 now shows it straight away without restarting.
+Pick 9: the rejection message, then it asks again.
+Pick 7: the goodbye message, and the program ends.
+Pick option 3 (a stub). It prints its message and the menu comes back.
+
+Optional: if the menu scrolls your results away too fast, add an input('\nPress Enter to continue...') after each action in the loop. It's a nice touch, not a requirement.
+
+Send me the whole file when both parts pass.

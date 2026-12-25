@@ -1,5 +1,18 @@
 import json, os, uuid, datetime
 
+def main():
+  ## loads saved data from disk once at startup and keeps it in memory.
+  ## every menu feature receives this same data, so changes can be saved with save_data(data)
+  data = load_data()
+
+  while True:
+    display_menu()
+    ## stores the result of the menu in a variable
+    menu = menu_selection(data)
+
+    if menu:
+      break
+
 ## handles loading data from a .json file
 def load_data():
   ## catches non existent json file and returns empty data to avoid a crash
@@ -66,12 +79,9 @@ def menu_selection(data):
 
     ## checks if the users input exists
     if selection in MENU_FEATURES:
-      MENU_FEATURES[selection][1](data)
-      break
+      return MENU_FEATURES[selection][1](data)
     else:
       print('\nEnter a number BETWEEN 1 AND 7.')
-
-  return data
 
 
 ## lets the user import notes
@@ -157,7 +167,28 @@ def import_notes(data):
 
 ## shows the user the available note sets
 def available_notes(data):
-  print('AVAILABLE NOTES')
+  ## the list of saved note sets
+  note_sets = data['note_sets']
+
+  ## formats and displays title of the feature
+  print('=' * 50)
+  print('AVAILABLE NOTES'.center(50, ' '))
+  print('=' * 50)
+
+  ## friendly message when nothing has been imported yet
+  if not note_sets:
+    print("No note sets yet. Choose 'Import notes' to add one.")
+    return
+
+  ## prints one numbered line per note set
+  for num, note in enumerate(note_sets, start=1):
+    ## only show the subject part when the note has a subject
+    if note["subject"]:
+      subject_text = f', subject: {note["subject"]}'
+    else:
+      subject_text = ''
+
+    print(f'{num}. title: {note["title"]}{subject_text}, created: {note["created"][:10]}')
 
 
 ## lets the user generate study material
@@ -182,7 +213,9 @@ def study_progress(data):
 
 ## lets the user exit the program
 def exit_program(data):
-  print('EXIT PROGRAM')
+  ## goodbye message for the user
+  print('Exiting program. Thanks for using.')
+  return True
 
 
 ## returns empty data for error handling
@@ -223,10 +256,7 @@ DATA_FILE = 'data/neo_data.json'
 BACKUP_FILE = 'data/neo_data.corrupt.json'
 TEMP_FILE = 'data/neo_data.json.tmp'
 
-## loads saved data from disk once at startup and keeps it in memory.
-## every menu feature receives this same data, so changes can be saved with save_data(data)
-data = load_data()
 
 ## calls the functions of the application
-display_menu()
-menu_selection(data)
+if __name__ == '__main__':
+  main()
