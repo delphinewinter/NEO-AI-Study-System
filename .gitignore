@@ -3,3 +3,8 @@ __pycache__/
 *.py[cod]
 .env
 data/
+.vscode/
+new_note.txt
+test_note.txt
+note.txt
+test_notes*.txt

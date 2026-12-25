@@ -1,4 +1,5 @@
 import json, os, uuid, datetime
+from dotenv import load_dotenv
 
 def main():
   ## loads saved data from disk once at startup and keeps it in memory.
@@ -255,6 +256,9 @@ MENU_FEATURES = {
 DATA_FILE = 'data/neo_data.json'
 BACKUP_FILE = 'data/neo_data.corrupt.json'
 TEMP_FILE = 'data/neo_data.json.tmp'
+
+## calls environment variables
+load_dotenv()
 
 
 ## calls the functions of the application
