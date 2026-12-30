@@ -261,11 +261,10 @@ def generate_flashcards(content):
   valid_card = []
   invalid_card = []
   
-
   ## creates gemini helium client
   client = genai.Client()
 
-  ## gemini call
+    ## gemini call
   build_flashcard = client.interactions.create(
     model=MODEL_NAME,
     input=new_content,

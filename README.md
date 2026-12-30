@@ -8,6 +8,26 @@ NEO is a personal AI study system designed to make studying more organized, effi
 
 The goal is to build a reliable study tool that saves time on preparation and helps students focus on understanding and remembering information.
 
+## Concept Preview
+
+_This is a design concept for the planned web version of NEO, not the finished app. The screens, cards and scores shown are examples. NEO currently runs in the command line._
+
+![Concept of the NEO web app open in a browser on a Mac desktop, showing a graded answer](docs/neo-mac-preview.png)
+
+### 30-second demo
+
+[![Animated concept demo of NEO turning notes into flashcards](docs/neo-demo.gif)](docs/neo-demo.mp4)
+
+[Open the full video with sound](docs/neo-demo.mp4)
+
+### How it will work
+
+| 1. Drop your notes | 2. Get flashcards |
+| --- | --- |
+| ![Three text notes added to NEO](docs/neo-screenshot-1-drop-notes.png) | ![Six flashcards made from the notes](docs/neo-screenshot-2-flashcards.png) |
+| **3. Answer and get AI feedback** | **4. See what to review** |
+| ![A typed answer marked correct with an explanation](docs/neo-screenshot-3-ai-feedback.png) | ![A score of 92 percent with a topic to review next](docs/neo-screenshot-4-results.png) |
+
 ## The Problem
 
 Students often spend significant time manually summarizing lecture notes, creating flashcards, and organizing study materials. They may also struggle to maintain consistent study habits or identify which topics they need to review.
