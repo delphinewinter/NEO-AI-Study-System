@@ -214,6 +214,46 @@ class Card(BaseModel):
 class FlashcardSet(BaseModel):
   cards: List[Card]
 
+
+## makes text easy to compare: no extra spaces, no capitals, no final period
+def tidy(text):
+  text = text.strip().rstrip('.')
+
+  return text.lower()
+
+## checks if a card is good for the user to see
+def cleancard_check(card):
+  ## rule 1: question and answer not empty
+  if not len(tidy(card['question'])):
+    return False
+  if not len(tidy(card['answer'])):
+    return False
+
+  ## rule 2: exactly 3 wrong options
+  if len(card['wrong_options']) != 3:
+    return False
+  
+  ## rule 3: no empty option (a loop, with an if inside it)
+  for option in card['wrong_options']:
+    if not tidy(option):
+      return False
+    
+  ## rule 4: no wrong option may equal the answer
+  ## tidies up the wrong options
+  tidied_wrong_options = [tidy(tidied_option) for tidied_option in card['wrong_options']]
+
+  ## checks if a tidied wrong option is equal to a tidied answer
+  for tidied_option in tidied_wrong_options:
+    if tidied_option == tidy(card['answer']):
+      return False
+
+  ## rule 5: the 3 wrong options must all be different
+  if len(tidied_wrong_options) != len(set(tidied_wrong_options)):
+    return False
+
+  return True
+
+
 ## calls gemini ai to generate the flashcards
 def generate_flashcards(content):
   clean_content = re.sub(r'</notes>', '', content, flags=re.IGNORECASE)
@@ -236,19 +276,28 @@ def generate_flashcards(content):
     },
   )
 
+  ## raw json sent back by gemini turned into python data
   raw_text = build_flashcard.output_text
   card_dict = json.loads(raw_text)
 
+  ## checks and validates each card individually so a whole card set isn't dropped
   for card in card_dict['cards']:
     try:
+      ## raises ValidationError if a card has missing fields or wrong shape
       Card.model_validate(card)
-      valid_card.append(card)
+      if cleancard_check(card):
+        valid_card.append(card)
+      else:
+        invalid_card.append(card)
     except ValidationError:
+      ## drops a bad card and keeps count so the user knows
       invalid_card.append(card)
 
+  ## if every card failed, the generation was a failure
   if len(valid_card) == 0:
     return False
 
+  ## returns the good cards and how many were dropped
   return valid_card, len(invalid_card)
       
 
